@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Isaac Onsongo (gem_emerald), developer and student at Kirinyaga University." />
+    <title>Isaac Onsongo · gem_emerald</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="nav-wrap">
+      <nav class="nav container" aria-label="Main navigation">
+        <a class="brand" href="#home" aria-label="Back to top">IO<span>.</span></a>
+        <button class="menu-button" type="button" aria-expanded="false" aria-controls="nav-links">
+          <span></span><span></span>
+          <span class="sr-only">Toggle menu</span>
+        </button>
+        <div class="nav-links" id="nav-links">
+          <a href="#projects">Work</a>
+          <a href="#photo-shop-updates">Gallery</a>
+          <a href="#skills">Skills</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+          <button class="theme-toggle" type="button" aria-label="Switch to dark mode">
+            <span class="theme-icon" aria-hidden="true">☾</span>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero container" id="home">
+        <div class="hero-copy">
+          <p class="eyebrow">Developer · Student at Kirinyaga University</p>
+          <h1>Hi, I’m Isaac<br /><em>Onsongo.</em></h1>
+          <p class="hero-intro">I’m a developer and student at Kirinyaga University, building useful digital experiences and growing my skills one project at a time.</p>
+          <p class="hero-handle">Also known as <strong>gem_emerald</strong></p>
+          <div class="hero-actions">
+            <a class="button button-primary magnetic" href="#projects">View My Work <span aria-hidden="true">↗</span></a>
+            <button class="button button-secondary magnetic" id="open-cv-modal" type="button" aria-haspopup="dialog" aria-controls="cv-modal">Download CV <span aria-hidden="true">↗</span></button>
+          </div>
+        </div>
+        <div class="hero-art">
+          <button class="profile-media-frame" id="open-profile-image" type="button" aria-haspopup="dialog" aria-controls="profile-image-modal" aria-label="Enlarge Isaac Onsongo’s profile photo">
+            <img class="profile-image" src="profile-2.jpg" alt="Isaac Onsongo’s profile photo" />
+            <span class="availability-badge">AVAILABLE FOR WORK</span>
+            <span class="profile-expand-hint" aria-hidden="true">Click to enlarge ↗</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="interactive-section container" aria-label="Interactive developer tools">
+        <div class="terminal-card spotlight-card">
+          <div class="card-heading">
+            <div>
+              <p class="eyebrow">Try a command</p>
+              <h2>Quick terminal</h2>
+            </div>
+            <span class="terminal-lights" aria-hidden="true"><i></i><i></i><i></i></span>
+          </div>
+          <div class="terminal-screen">
+            <p class="terminal-welcome">Type <code>help</code> to see what I can do.</p>
+            <div class="terminal-output" id="terminal-output" aria-live="polite" aria-relevant="additions"></div>
+            <form class="terminal-form" id="terminal-form">
+              <label for="terminal-input" aria-label="Enter a command">&gt;</label>
+              <input id="terminal-input" name="command" type="text" placeholder="help" autocomplete="off" spellcheck="false" />
+              <button type="submit" class="sr-only">Run command</button>
+            </form>
+          </div>
+          <p class="terminal-hint">Try: help · about · skills · contact</p>
+        </div>
+
+        <aside class="building-card spotlight-card">
+          <div class="building-topline">
+            <span class="live-dot"></span>
+            <span>NOW BUILDING</span>
+            <span class="building-spark" aria-hidden="true">✳</span>
+          </div>
+          <h2>Learning by<br />making.</h2>
+          <p class="building-focus">Currently focused on software development at <strong>Kirinyaga University</strong>.</p>
+          <a class="github-handle" href="https://github.com/isaaconsongo3655-blip" target="_blank" rel="noreferrer">
+            <span aria-hidden="true">⌘</span> isaaconsongo3655-blip <span aria-hidden="true">↗</span>
+          </a>
+          <button class="button copy-email magnetic" id="copy-email" type="button" data-email="isaaconsongo3655@gmail.com">
+            <span class="copy-label">Copy my email</span><span aria-hidden="true">⧉</span>
+          </button>
+          <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
+        </aside>
+      </section>
+
+      <section class="projects container" id="projects">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Selected work</p>
+            <h2>Projects</h2>
+          </div>
+          <p>Student-focused finance tools, campus resources, and practical automation.</p>
+        </div>
+        <div class="project-filters" role="group" aria-label="Filter projects and gallery by category" aria-controls="project-grid photo-shop-updates">
+          <button class="project-filter active" type="button" data-filter="all" aria-pressed="true">All</button>
+          <button class="project-filter" type="button" data-filter="finace" aria-pressed="false">FINACE</button>
+          <button class="project-filter" type="button" data-filter="python" aria-pressed="false">Python</button>
+          <button class="project-filter" type="button" data-filter="university-projects" aria-pressed="false">University Projects</button>
+          <button class="project-filter" type="button" data-filter="design-updates" aria-pressed="false">Photo Shop &amp; Dev Updates</button>
+        </div>
+        <div class="project-grid" id="project-grid">
+          <article class="project-card" data-category="finace">
+            <div class="project-image project-image-one project-video-card">
+              <video
+                class="project-video"
+                id="solace-video"
+                autoplay
+                muted
+                loop
+                playsinline
+                preload="metadata"
+                aria-describedby="solace-video-description"
+              >
+                <source src="Pinterest.mp4" type="video/mp4" />
+                Your browser does not support HTML5 video.
+              </video>
+              <p class="sr-only" id="solace-video-description">Autoplaying muted portfolio video in the Student Cashflow and Budget Tracker project card. Use the controls to pause playback or turn sound on.</p>
+              <button type="button" class="project-image-open project-open" data-project-id="solace-finance" aria-haspopup="dialog" aria-controls="project-modal" aria-label="View Student Cashflow and Budget Tracker project details"></button>
+              <div class="video-controls" role="group" aria-label="Student Cashflow and Budget Tracker video controls">
+                <button class="video-control" id="solace-video-play-toggle" type="button" aria-label="Pause video" title="Pause video">
+                  <span aria-hidden="true">Ⅱ</span>
+                </button>
+                <button class="video-control video-sound-control" id="solace-video-mute-toggle" type="button" aria-label="Unmute video" title="Unmute video">
+                  <span class="sound-icon" aria-hidden="true">◖</span>
+                  <span class="sound-label">Sound off</span>
+                </button>
+              </div>
+            </div>
+            <button type="button" class="project-meta project-meta-button project-open" data-project-id="solace-finance" aria-haspopup="dialog" aria-controls="project-modal" aria-label="View Student Cashflow and Budget Tracker project details">
+              <h3>Student Cashflow &amp; Budget Tracker</h3>
+              <p>FINACE · FinTech UI</p>
+            </button>
+          </article>
+
+          <article class="project-card" data-category="university-projects">
+            <button type="button" class="project-image project-image-two project-open" data-project-id="form-studio" aria-haspopup="dialog" aria-controls="project-modal" aria-label="View Kirinyaga Campus Hub project details">
+              <div class="form-mark">KU</div>
+              <span class="project-arrow" aria-hidden="true">↗</span>
+            </button>
+            <button type="button" class="project-meta project-meta-button project-open" data-project-id="form-studio" aria-haspopup="dialog" aria-controls="project-modal" aria-label="View Kirinyaga Campus Hub project details">
+              <h3>Kirinyaga Campus Hub</h3>
+              <p>University Projects · Web Design</p>
+            </button>
+            <a class="project-university-link" href="https://kyu.ac.ke/" target="_blank" rel="noopener noreferrer">Kirinyaga University website <span aria-hidden="true">↗</span></a>
+          </article>
+
+          <article class="project-card" data-category="python">
+            <button type="button" class="project-image project-image-three project-open" data-project-id="atlas-journal" aria-haspopup="dialog" aria-controls="project-modal" aria-label="View Automated File and Expense Organizer project details">
+              <div class="atlas-type automation-type"><span>CSV</span><b>FILE SORT</b></div>
+              <div class="atlas-sun"></div>
+              <span class="project-arrow" aria-hidden="true">↗</span>
+            </button>
+            <button type="button" class="project-meta project-meta-button project-open" data-project-id="atlas-journal" aria-haspopup="dialog" aria-controls="project-modal" aria-label="View Automated File and Expense Organizer project details">
+              <h3>Automated File &amp; Expense Organizer</h3>
+              <p>Python · Automation</p>
+            </button>
+          </article>
+        </div>
+      </section>
+
+      <section class="photo-updates container" id="photo-shop-updates">
+        <div class="section-heading gallery-heading">
+          <div>
+            <p class="eyebrow">Design process · Build notes</p>
+            <h2>Photo Shop &amp;<br />Dev Updates</h2>
+          </div>
+          <div class="gallery-heading-actions">
+            <p>Design explorations and progress snapshots, connected to the projects they belong to.</p>
+            <button class="button button-primary magnetic" id="open-upload-modal" type="button">+ Upload Design / Project Update</button>
+          </div>
+        </div>
+        <p class="gallery-status" id="gallery-status" role="status" aria-live="polite"></p>
+        <div class="gallery-grid" id="gallery-grid">
+          <article class="gallery-card">
+            <div class="gallery-art gallery-art-finance" role="img" aria-label="Stylized finance dashboard build snapshot">
+              <span class="gallery-badge">Update Log</span>
+              <div class="mock-window">
+                <div class="mock-top"><i></i><i></i><i></i></div>
+                <div class="mock-chart"><span>BUDGET</span><div class="chart-bars"><b></b><b></b><b></b><b></b><b></b><b></b></div></div>
+              </div>
+            </div>
+            <div class="gallery-card-copy">
+              <p class="gallery-project-label">Student Cashflow &amp; Budget Tracker · Build Snapshot</p>
+              <h3>Spending overview</h3>
+              <p>A finance dashboard snapshot for daily expenses and semester budgets.</p>
+              <button type="button" class="gallery-project-link" data-project-id="solace-finance">View Student Cashflow &amp; Budget Tracker <span aria-hidden="true">↗</span></button>
+            </div>
+          </article>
+          <article class="gallery-card">
+            <div class="gallery-art gallery-art-form" role="img" aria-label="Kirinyaga Campus Hub student portal concept snapshot">
+              <span class="gallery-badge">Update Log</span>
+              <div class="form-shape shape-left"></div>
+              <div class="form-shape shape-right"></div>
+              <div class="form-mark">KU</div>
+            </div>
+            <div class="gallery-card-copy">
+              <p class="gallery-project-label">Kirinyaga Campus Hub · Portal Concept</p>
+              <h3>Student resource hub</h3>
+              <p>A centralized concept for semester timetables, study notes, and unit resources.</p>
+              <button type="button" class="gallery-project-link" data-project-id="form-studio">View Kirinyaga Campus Hub <span aria-hidden="true">↗</span></button>
+            </div>
+          </article>
+          <article class="gallery-card">
+            <div class="gallery-art gallery-art-atlas" role="img" aria-label="Automated file and expense organizer snapshot">
+              <span class="gallery-badge">Update Log</span>
+              <div class="atlas-type automation-type"><span>CSV</span><b>FILE SORT</b></div>
+              <div class="atlas-sun"></div>
+            </div>
+            <div class="gallery-card-copy">
+              <p class="gallery-project-label">Automated File &amp; Expense Organizer · Build Snapshot</p>
+              <h3>Organized study files</h3>
+              <p>A snapshot of file categorization and clear CSV expense summaries.</p>
+              <button type="button" class="gallery-project-link" data-project-id="atlas-journal">View Automated File &amp; Expense Organizer <span aria-hidden="true">↗</span></button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="skills container" id="skills">
+        <p class="eyebrow">Technical skills</p>
+        <h2>Skills</h2>
+        <div class="skill-groups">
+          <article class="skill-group">
+            <h3>Frontend</h3>
+            <div class="skill-badges" aria-label="Frontend skills">
+              <span>HTML</span>
+              <span>CSS</span>
+              <span>JavaScript</span>
+            </div>
+          </article>
+          <article class="skill-group">
+            <h3>Backend &amp; Languages</h3>
+            <div class="skill-badges" aria-label="Backend and language skills">
+              <span>Python</span>
+            </div>
+          </article>
+          <article class="skill-group">
+            <h3>Tools</h3>
+            <div class="skill-badges" aria-label="Tools">
+              <span>Git</span>
+              <span>GitHub</span>
+              <span>VS Code</span>
+              <span>CorelDRAW · Photo Editing</span>
+            </div>
+          </article>
+          <article class="skill-group">
+            <h3>Creative &amp; Media</h3>
+            <div class="skill-badges" aria-label="Creative and media skills">
+              <span>Video Editing</span>
+            </div>
+            <span class="learning-status">Currently Learning</span>
+          </article>
+        </div>
+      </section>
+
+      <section class="about container" id="about">
+        <p class="eyebrow">About me</p>
+        <p class="about-text">As a student developer, I create work that is <em>clear, useful,</em> and built to last.</p>
+      </section>
+
+      <section class="contact container" id="contact">
+        <div class="contact-copy">
+          <p class="eyebrow">Get in touch</p>
+          <h2>Have a project<br />in mind?</h2>
+          <p>I’m currently available for select freelance projects and collaborations.</p>
+          <a class="email-link" href="mailto:isaaconsongo3655@gmail.com">isaaconsongo3655@gmail.com</a>
+          <a class="button whatsapp-button magnetic" href="https://wa.me/254748774322?text=Hi%20Isaac%2C%20I%20visited%20your%20portfolio%20and%20would%20like%20to%20connect!" target="_blank" rel="noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.52 3.48A11.83 11.83 0 0 0 12.1 0C5.55 0 .22 5.33.22 11.9c0 2.1.55 4.15 1.6 5.95L.12 24l6.3-1.65a11.9 11.9 0 0 0 5.68 1.45h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.49-8.42ZM12.1 21.78a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.52-5.25c0-5.46 4.44-9.9 9.91-9.9a9.84 9.84 0 0 1 7 2.9 9.84 9.84 0 0 1 2.9 7c0 5.46-4.45 9.88-9.91 9.88Zm5.43-7.4c-.3-.15-1.77-.87-2.05-.97-.28-.1-.48-.15-.68.15-.2.3-.78.97-.95 1.17-.18.2-.35.22-.65.07-.3-.15-1.26-.47-2.4-1.49-.88-.78-1.48-1.74-1.65-2.04-.18-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.38-.03-.53-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.47 1.07 2.89 1.22 3.09.15.2 2.1 3.2 5.08 4.48.71.3 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.77-.72 2.02-1.42.25-.7.25-1.3.18-1.42-.08-.13-.28-.2-.58-.35Z"/></svg>
+            Chat on WhatsApp
+          </a>
+          <nav class="contact-socials" aria-label="Social links">
+            <a class="social-link" href="https://github.com/isaaconsongo3655-blip" target="_blank" rel="noreferrer" aria-label="GitHub profile">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.08c-3.1.67-3.76-1.32-3.76-1.32-.5-1.28-1.24-1.62-1.24-1.62-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15.99 1.7 2.59 1.21 3.22.93.1-.72.39-1.21.7-1.49-2.47-.28-5.07-1.24-5.07-5.51 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.95 0 0 .94-.3 3.05 1.15a10.6 10.6 0 0 1 5.55 0c2.11-1.45 3.05-1.15 3.05-1.15.61 1.53.23 2.67.11 2.95.72.78 1.15 1.78 1.15 3 0 4.28-2.6 5.22-5.08 5.5.4.35.76 1.03.76 2.08v3.08c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/></svg>
+              <span>GitHub</span>
+            </a>
+            <a class="social-link" href="mailto:isaaconsongo3655@gmail.com" aria-label="Email Isaac Onsongo">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 5.5h18a1.5 1.5 0 0 1 1.5 1.5v10a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 17V7A1.5 1.5 0 0 1 3 5.5Zm9 7.1 8.1-5.4H3.9l8.1 5.4Zm-9 4.4h18V9l-8.17 5.45a1.5 1.5 0 0 1-1.66 0L3 9v8Z"/></svg>
+              <span>Email</span>
+            </a>
+            <a class="social-link" href="https://www.linkedin.com/" target="_blank" rel="noreferrer" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.45 2H3.55C2.69 2 2 2.68 2 3.53v16.94c0 .85.69 1.53 1.55 1.53h16.9c.86 0 1.55-.68 1.55-1.53V3.53c0-.85-.69-1.53-1.55-1.53ZM7.93 18.45H4.96V9h2.97v9.45ZM6.45 7.71a1.72 1.72 0 1 1 0-3.44 1.72 1.72 0 0 1 0 3.44Zm12 10.74h-2.97v-4.6c0-1.1-.02-2.51-1.53-2.51-1.53 0-1.77 1.2-1.77 2.43v4.68H9.21V9h2.85v1.29h.04c.4-.74 1.37-1.52 2.82-1.52 3.02 0 3.58 1.99 3.58 4.58v5.1Z"/></svg>
+              <span>LinkedIn</span>
+            </a>
+          </nav>
+        </div>
+        <form class="contact-form" id="contact-form">
+          <label>
+            <span>Name</span>
+            <input type="text" name="name" placeholder="Your name" required />
+          </label>
+          <label>
+            <span>Email</span>
+            <input type="email" name="email" placeholder="you@example.com" required />
+          </label>
+          <label>
+            <span>Message</span>
+            <textarea name="message" rows="4" placeholder="Tell me about your project" required></textarea>
+          </label>
+          <label class="whatsapp-option">
+            <input type="checkbox" name="sendToWhatsApp" value="yes" />
+            <span>Send this message through WhatsApp instead</span>
+          </label>
+          <button class="button button-primary" type="submit">Send message <span aria-hidden="true">→</span></button>
+          <p class="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+    </main>
+
+    <dialog class="cv-modal" id="cv-modal" aria-labelledby="cv-name">
+      <div class="cv-modal-panel">
+        <div class="cv-toolbar">
+          <div>
+            <p class="eyebrow">Executive CV preview</p>
+            <p class="cv-toolbar-hint">Print or save a polished PDF copy.</p>
+          </div>
+          <div class="cv-toolbar-actions">
+            <button class="button button-primary" id="print-cv" type="button">Print / Save as PDF <span aria-hidden="true">↗</span></button>
+            <button class="modal-close" id="close-cv-modal" type="button" aria-label="Close CV preview">×</button>
+          </div>
+        </div>
+        <div class="cv-preview-wrap">
+          <article class="executive-cv" id="executive-cv">
+            <header class="cv-header">
+              <div class="cv-identity">
+                <p class="cv-kicker">Software Developer <span>·</span> Creative Technologist</p>
+                <h2 id="cv-name">Isaac Onsongo</h2>
+                <p class="cv-subtitle">gem_emerald <span>·</span> Student at Kirinyaga University</p>
+              </div>
+              <address class="cv-contact">
+                <a href="mailto:isaaconsongo3655@gmail.com">isaaconsongo3655@gmail.com</a>
+                <a href="https://wa.me/254748774322" target="_blank" rel="noreferrer">WhatsApp: +254 748 774 322</a>
+                <a href="https://github.com/isaaconsongo3655-blip" target="_blank" rel="noreferrer">github.com/isaaconsongo3655-blip</a>
+              </address>
+            </header>
+
+            <section class="cv-section">
+              <h3>Executive Summary</h3>
+              <p>Results-driven Software Developer and Creative Technologist studying at Kirinyaga University. Rapidly prototypes AI-assisted, full-stack experiences with HTML, CSS, JavaScript, and Python—turning ideas into polished, responsive products with thoughtful interactions and clear visual storytelling.</p>
+            </section>
+
+            <section class="cv-section">
+              <h3>Selected Projects</h3>
+              <ul class="cv-projects">
+                <li><strong>Built</strong> a responsive web portfolio that brings project work, skills, contact options, and a persistent design-update gallery into one cohesive experience.</li>
+                <li><strong>Engineered</strong> an interactive browser terminal with instant commands for exploring profile, skills, and contact details.</li>
+                <li><strong>Created</strong> Photo Shop visual concepts and project-linked build snapshots, with local image publishing for ongoing design and development updates.</li>
+              </ul>
+            </section>
+
+            <section class="cv-section">
+              <h3>Core Skills</h3>
+              <div class="cv-skills">
+                <p><strong>Frontend Development</strong><span>HTML · CSS · JavaScript · Responsive interfaces</span></p>
+                <p><strong>Programming &amp; Prototyping</strong><span>Python · AI-assisted rapid prototyping · Full-stack workflows</span></p>
+                <p><strong>Version Control</strong><span>Git · GitHub collaboration and repository workflows</span></p>
+                <p><strong>Creative &amp; Media</strong><span>Photoshop / graphic design · CorelDRAW · Video editing (currently learning)</span></p>
+              </div>
+            </section>
+
+            <footer class="cv-footer">
+              <span>Kirinyaga University</span>
+              <span>Build with purpose. Keep learning.</span>
+            </footer>
+          </article>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog class="profile-image-modal" id="profile-image-modal" aria-label="Enlarged profile photo">
+      <button class="profile-image-close" id="close-profile-image" type="button" aria-label="Close enlarged photo">×</button>
+      <img src="profile-2.jpg" alt="Isaac Onsongo’s profile photo" />
+    </dialog>
+
+    <dialog class="project-modal" id="project-modal" aria-labelledby="modal-title" aria-describedby="modal-problem modal-solution">
+      <div class="modal-panel">
+        <div class="modal-heading">
+          <div>
+            <p class="eyebrow" id="modal-category"></p>
+            <h2 id="modal-title"></h2>
+          </div>
+          <button class="modal-close" id="modal-close" type="button" aria-label="Close project details">×</button>
+        </div>
+        <div class="modal-copy">
+          <section>
+            <h3>Problem statement</h3>
+            <p id="modal-problem"></p>
+          </section>
+          <section>
+            <h3>Solution</h3>
+            <p id="modal-solution"></p>
+          </section>
+        </div>
+        <section class="modal-stack-section" aria-labelledby="modal-stack-heading">
+          <h3 id="modal-stack-heading">Tools &amp; project focus</h3>
+          <div class="modal-stack" id="modal-stack"></div>
+        </section>
+        <div class="modal-actions">
+          <a class="modal-action modal-action-primary" id="modal-live-demo" target="_blank" rel="noreferrer" aria-disabled="true" tabindex="-1">Live Demo <span aria-hidden="true">↗</span></a>
+          <a class="modal-action" id="modal-github-repo" target="_blank" rel="noreferrer" aria-disabled="true" tabindex="-1">GitHub Repo <span aria-hidden="true">↗</span></a>
+        </div>
+        <p class="modal-link-note" id="modal-link-note">Project links haven’t been added yet.</p>
+      </div>
+    </dialog>
+
+    <dialog class="project-modal gallery-upload-dialog" id="gallery-upload-modal" aria-labelledby="upload-modal-title">
+      <div class="modal-panel">
+        <div class="modal-heading">
+          <div>
+            <p class="eyebrow">Add to your portfolio</p>
+            <h2 id="upload-modal-title">Share an update</h2>
+          </div>
+          <button class="modal-close" id="close-upload-modal" type="button" aria-label="Close upload form">×</button>
+        </div>
+        <form class="upload-form" id="gallery-upload-form">
+          <label>
+            <span>Image</span>
+            <input type="file" name="image" accept="image/png,image/jpeg,image/webp" required />
+            <small>PNG, JPG, or WebP · up to 8 MB</small>
+          </label>
+          <div class="upload-preview" id="upload-preview" hidden>
+            <img id="upload-preview-image" alt="Selected image preview" />
+          </div>
+          <label>
+            <span>Title</span>
+            <input type="text" name="title" maxlength="80" placeholder="Give this update a title" required />
+          </label>
+          <label>
+            <span>Developer project</span>
+            <select name="projectId" required>
+              <option value="">Choose a project</option>
+              <option value="solace-finance">Student Cashflow &amp; Budget Tracker</option>
+              <option value="form-studio">Kirinyaga Campus Hub</option>
+              <option value="atlas-journal">Automated File &amp; Expense Organizer</option>
+            </select>
+          </label>
+          <label>
+            <span>Update type</span>
+            <select name="updateType" required>
+              <option value="Update Log">Update Log</option>
+              <option value="Before / After">Before / After</option>
+            </select>
+          </label>
+          <label>
+            <span>Update note</span>
+            <textarea name="note" rows="3" maxlength="500" placeholder="What changed or what did you create?" required></textarea>
+          </label>
+          <p class="upload-status" id="upload-status" role="status" aria-live="polite"></p>
+          <div class="upload-actions">
+            <button class="button button-primary" id="publish-gallery-update" type="submit">Publish to Gallery</button>
+            <button class="button upload-cancel" id="cancel-upload" type="button">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </dialog>
+
+    <footer class="footer container">
+      <p>© <span id="year"></span> Isaac Onsongo</p>
+      <div>
+        <a href="#" aria-label="LinkedIn">LinkedIn</a>
+        <a href="#" aria-label="Dribbble">Dribbble</a>
+        <a href="#" aria-label="GitHub">GitHub</a>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
